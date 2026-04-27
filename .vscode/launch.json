@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:ALSAMIDISource}",
+            "name": "Debug ALSAMIDISource",
+            "target": "ALSAMIDISource",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug ALSAMIDISource"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:ALSAMIDISource}",
+            "name": "Release ALSAMIDISource",
+            "target": "ALSAMIDISource",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release ALSAMIDISource"
+        }
+    ]
+}

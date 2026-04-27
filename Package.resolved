@@ -1,0 +1,96 @@
+{
+  "originHash" : "8e04db92d50e32d6a847a32fbd34b9586e2338d519368f3fa7bb375837abc3a4",
+  "pins" : [
+    {
+      "identity" : "swift-argument-parser",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-argument-parser.git",
+      "state" : {
+        "revision" : "626b5b7b2f45e1b0b1c6f4a309296d1d21d7311b",
+        "version" : "1.7.1"
+      }
+    },
+    {
+      "identity" : "swift-data-parsing",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/orchetect/swift-data-parsing",
+      "state" : {
+        "revision" : "b5c4d0455151c30069bb435e86a7cafa937c6e47",
+        "version" : "0.1.2"
+      }
+    },
+    {
+      "identity" : "swift-midi",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/orchetect/swift-midi.git",
+      "state" : {
+        "revision" : "e3114ae1c4498dd2446c8d7bccc997e48eee2f44",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "swift-midi-controlsurfaces",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/orchetect/swift-midi-controlsurfaces",
+      "state" : {
+        "revision" : "258c28eb1d0cbdc8aa43904b190e1483f91e6982",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "swift-midi-core",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/orchetect/swift-midi-core",
+      "state" : {
+        "revision" : "8ff095125c2715093028923a7ff175666ead2484",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "swift-midi-file",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/orchetect/swift-midi-file",
+      "state" : {
+        "revision" : "6f375ad9549a53d21072ea8b9cd9f5544b693e56",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "swift-midi-io",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/orchetect/swift-midi-io",
+      "state" : {
+        "revision" : "f05f81938be6842d0771ecdfac3cb589181154ea",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "swift-midi-sync",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/orchetect/swift-midi-sync",
+      "state" : {
+        "revision" : "8634b9e79bd602444bebb97bffb94f1f5348ab3a",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "swift-midi-ui",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/orchetect/swift-midi-ui",
+      "state" : {
+        "revision" : "da39127927c6b8dbef042f8c4ea0f955ee90516f",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "swift-timecode",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/orchetect/swift-timecode",
+      "state" : {
+        "revision" : "41c975cfe71de05f3430fbfaf791ffa9d3847886",
+        "version" : "3.1.1"
+      }
+    }
+  ],
+  "version" : 3
+}
