@@ -43,14 +43,14 @@ public struct MACAddress: Equatable, Hashable, Sendable {
 }
 
 public enum MIDIEventType: UInt8, CaseIterable, Sendable {
-    case noteOn = 0x01
-    case noteOff = 0x02
-    case controlChange = 0x03
-    case programChange = 0x04
-    case pitchBend = 0x05
-    case aftertouch = 0x06
-    case polyAftertouch = 0x07
-    case sysExPassthrough = 0x08
+    case noteOn = 0x90
+    case noteOff = 0x80
+    case controlChange = 0xB0
+    case programChange = 0xC0
+    case pitchBend = 0xE0
+    case aftertouch = 0xD0
+    case polyAftertouch = 0xA0
+    case sysExPassthrough = 0xF0
 }
 
 public struct MIDIEventFrame: Equatable, Sendable {

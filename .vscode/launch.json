@@ -3,7 +3,10 @@
         {
             "type": "swift",
             "request": "launch",
-            "args": [],
+            "args": [
+                "--device",
+                "/dev/tty.usbmodem14201"
+            ],
             "cwd": "${workspaceFolder:ALSAMIDISource}",
             "name": "Debug ALSAMIDISource",
             "target": "ALSAMIDISource",

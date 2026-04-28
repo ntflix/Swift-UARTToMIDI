@@ -357,7 +357,11 @@ final class SerialReader {
 
             let frames = framer.push(bytes: buffer.prefix(readCount))
             for encodedFrame in frames {
-                let decodedBytes = try COBSCoding.decode(encodedFrame)
+                print("Received \(encodedFrame)")
+                guard let decodedBytes = try? COBSCoding.decode(encodedFrame) else {
+                    print("Failed to decode COBS frame: \(encodedFrame)")
+                    continue
+                }
                 let frame = try MIDIEventFrame(decodedBytes: decodedBytes)
                 try onFrame(frame)
             }
