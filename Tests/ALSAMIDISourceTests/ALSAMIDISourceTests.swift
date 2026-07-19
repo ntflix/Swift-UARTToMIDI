@@ -32,3 +32,15 @@ import Testing
         _ = try MIDIEventFrame(decodedBytes: [0x00, 0x01, 0x02])
     }
 }
+
+@Test func resolvedDevicePathsUsesDefaultWhenNoneProvided() {
+    #expect(ALSAMIDISource.resolvedDevicePaths(from: []) == ["/dev/ttyACM0"])
+}
+
+@Test func resolvedDevicePathsPreservesExplicitDevices() {
+    #expect(
+        ALSAMIDISource.resolvedDevicePaths(from: ["/dev/usbA", "/dev/usbB"]) == [
+            "/dev/usbA", "/dev/usbB",
+        ]
+    )
+}

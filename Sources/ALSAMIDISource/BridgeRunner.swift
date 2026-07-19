@@ -17,14 +17,13 @@ private func lastErrorString() -> String {
     #endif
 }
 
-final class BridgeRunner {
-    private let devicePath: String
-    private let serialReader = SerialReader()
+final class BridgeRunner: @unchecked Sendable {
+    private let devicePaths: [String]
     private let midiManager: MIDIManager
     private let midiOutput: MIDIOutput
 
-    init(devicePath: String, clientName: String) throws {
-        self.devicePath = devicePath
+    init(devicePaths: [String], clientName: String) throws {
+        self.devicePaths = devicePaths
         self.midiManager = MIDIManager(
             clientName: clientName,
             model: clientName,
@@ -48,6 +47,35 @@ final class BridgeRunner {
     }
 
     func run() throws {
+        let devicePaths = devicePaths.isEmpty ? [ALSAMIDISource.defaultDevicePath] : devicePaths
+
+        let group = DispatchGroup()
+        let queue = DispatchQueue(
+            label: "com.espnowmidi.bridge-reader", qos: .userInitiated, attributes: .concurrent)
+        let errorStore = ErrorStore()
+
+        for devicePath in devicePaths {
+            group.enter()
+            queue.async {
+                defer { group.leave() }
+
+                do {
+                    try self.runLoop(for: devicePath)
+                } catch {
+                    errorStore.record(error)
+                }
+            }
+        }
+
+        group.wait()
+
+        if let firstError = errorStore.error {
+            throw firstError
+        }
+    }
+
+    private func runLoop(for devicePath: String) throws {
+        let serialReader = SerialReader()
         var backoffMilliseconds = 200
         var framer = COBSFramer()
 
@@ -55,7 +83,9 @@ final class BridgeRunner {
             do {
                 try serialReader.runLoop(devicePath: devicePath, framer: &framer) {
                     [midiOutput] frame in
-                    try midiOutput.send(event: try Self.midiEvent(for: frame))
+                    let event = try Self.midiEvent(for: frame)
+                    print("Sending MIDI event: \(event)")
+                    try midiOutput.send(event: event)
                 }
                 backoffMilliseconds = 200
             } catch SerialReaderError.deviceDisconnected {
@@ -180,6 +210,20 @@ final class BridgeRunner {
         }
 
         throw BridgeError.invalidFrame("Unsupported SysEx manufacturer ID")
+    }
+}
+
+private final class ErrorStore: @unchecked Sendable {
+    private let lock = NSLock()
+    private(set) var error: Error?
+
+    func record(_ error: Error) {
+        lock.lock()
+        defer { lock.unlock() }
+
+        if self.error == nil {
+            self.error = error
+        }
     }
 }
 
